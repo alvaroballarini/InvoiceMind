@@ -24,8 +24,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className="dark">
+      {/* Extensiones como ColorZilla agregan atributos al <body> antes de que
+          React hidrate; esto ignora esas diferencias solo en este elemento. */}
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
       >
         {children}
       </body>

@@ -1,10 +1,18 @@
 "use client";
 
-import { Upload, FileText, CheckCircle2, X } from "lucide-react";
+import {
+  Upload,
+  FileText,
+  CheckCircle2,
+  X,
+  Loader2,
+  ReceiptText,
+} from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { Card } from "@/src/components/ui/card";
 import { cn } from "@/lib/utils";
 import useUploadForm from "../hooks/useUploadForm";
+import InvoiceResultsDialog from "../feature/invoices/components/InvoiceResultsDialog";
 
 const MAX_MB = 10;
 
@@ -24,6 +32,11 @@ export default function UploadFormInvoice() {
     handleDrop,
     handlePaste,
     saveFile,
+    isProcessing,
+    results,
+    resultsBatch,
+    resultsOpen,
+    setResultsOpen,
   } = useUploadForm();
   return (
     <div className="container mx-auto px-4 py-12 max-w-7xl">
@@ -191,18 +204,50 @@ export default function UploadFormInvoice() {
                 </div>
               )}
             </Card>
-            <Button
-              variant="default"
-              type="submit"
-              className="bg-accent md:col-span-2 hover:bg-accent/90 text-accent-foreground w-full"
-              size="lg"
-            >
-              Subir {uploadedFiles.length} factura
-              {uploadedFiles.length > 1 ? "s" : ""}
-            </Button>
+            <div className="flex flex-col gap-3 sm:flex-row md:col-span-2">
+              <Button
+                variant="default"
+                type="submit"
+                className="bg-accent hover:bg-accent/90 text-accent-foreground w-full sm:flex-1"
+                size="lg"
+                disabled={isProcessing || isUploading || !uploadedFiles.length}
+              >
+                {isProcessing ? (
+                  <>
+                    <Loader2 className="animate-spin motion-reduce:animate-none" />
+                    Leyendo {uploadedFiles.length}{" "}
+                    {uploadedFiles.length === 1 ? "factura" : "facturas"}…
+                  </>
+                ) : (
+                  <>
+                    Subir {uploadedFiles.length}{" "}
+                    {uploadedFiles.length === 1 ? "factura" : "facturas"}
+                  </>
+                )}
+              </Button>
+              {results.length > 0 && !isProcessing && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                  onClick={() => setResultsOpen(true)}
+                >
+                  <ReceiptText />
+                  Ver datos extraídos
+                </Button>
+              )}
+            </div>
           </div>
         </form>
       </div>
+
+      <InvoiceResultsDialog
+        key={resultsBatch}
+        open={resultsOpen}
+        onOpenChange={setResultsOpen}
+        results={results}
+      />
     </div>
   );
 }

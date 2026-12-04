@@ -1,5 +1,6 @@
 import { useCallback, useId, useRef, useState } from "react";
 import UploadFile from "../feature/invoices/service/UploadFile";
+import type { InvoiceResult } from "../feature/invoices/types/result";
 
 interface UploadedFile {
   id: string;
@@ -25,6 +26,10 @@ function useUploadForm({ maxFiles = 20 }: Options = {}) {
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [results, setResults] = useState<InvoiceResult[]>([]);
+  const [resultsBatch, setResultsBatch] = useState(0);
+  const [resultsOpen, setResultsOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const dropId = useId();
 
@@ -140,16 +145,26 @@ function useUploadForm({ maxFiles = 20 }: Options = {}) {
 
   const saveFile = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isProcessing) return;
     const files = uploadedFiles.map((u) => u.file);
     if (!files.length) {
       setError("No hay archivos para enviar.");
       return;
     }
+    setError(null);
+    setIsProcessing(true);
     try {
       const res = await UploadFile(files);
-      console.log(res);
+      setResults(res);
+      setResultsBatch((n) => n + 1);
+      setResultsOpen(true);
     } catch (error) {
-      console.log(error);
+      console.error(error);
+      setError(
+        "No se pudieron procesar las facturas. Revisá tu conexión e intentá de nuevo."
+      );
+    } finally {
+      setIsProcessing(false);
     }
   };
 
@@ -168,6 +183,11 @@ function useUploadForm({ maxFiles = 20 }: Options = {}) {
     handleDrop,
     handlePaste,
     saveFile,
+    isProcessing,
+    results,
+    resultsBatch,
+    resultsOpen,
+    setResultsOpen,
   };
 }
 
