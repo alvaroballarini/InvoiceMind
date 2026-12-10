@@ -6,9 +6,9 @@ const db = drizzle(process.env.DATABASE_URL!);
 
 async function main() {
   const user: typeof usersTable.$inferInsert = {
-    name: 'John',
-    email: 'john@example.com',
-    password: 'password123',
+    name: "John",
+    email: "john@example.com",
+    password: "password123",
   };
   await db.insert(usersTable).values(user);
   console.log('New user created!')
