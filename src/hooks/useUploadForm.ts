@@ -1,6 +1,6 @@
 import { useCallback, useId, useRef, useState } from "react";
-import UploadFile from "../feature/invoices/service/UploadFile";
-import type { InvoiceResult } from "../feature/invoices/types/result";
+import processFile from "../features/invoices/services/processFile";
+import type { InvoiceResult } from "../features/invoices/types/result";
 
 interface UploadedFile {
   id: string;
@@ -154,7 +154,7 @@ function useUploadForm({ maxFiles = 20 }: Options = {}) {
     setError(null);
     setIsProcessing(true);
     try {
-      const res = await UploadFile(files);
+      const res = await processFile(files);
       setResults(res);
       setResultsBatch((n) => n + 1);
       setResultsOpen(true);

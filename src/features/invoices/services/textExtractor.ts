@@ -1,3 +1,4 @@
+import "server-only";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 // En el servidor (Node) no hay URL pública para el worker: se importa directo.
 // Esto define globalThis.pdfjsWorker y pdf.js lo usa sin cargar ningún archivo.

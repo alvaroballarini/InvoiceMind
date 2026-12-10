@@ -12,7 +12,7 @@ import { Button } from "@/src/components/ui/button";
 import { Card } from "@/src/components/ui/card";
 import { cn } from "@/lib/utils";
 import useUploadForm from "../hooks/useUploadForm";
-import InvoiceResultsDialog from "../feature/invoices/components/InvoiceResultsDialog";
+import InvoiceResultsDialog from "../features/invoices/components/InvoiceResultsDialog";
 
 const MAX_MB = 10;
 
