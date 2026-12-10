@@ -43,7 +43,7 @@ export default function UploadFormInvoice() {
       <div className="flex h-full flex-col">
         {/* Header compacto, fijo arriba */}
         <form onSubmit={saveFile}>
-          <div className="p-4 sm:p-6 bg-background">
+          <div className="p-4 sm:p-6 bg-background"> 
             <h1 className="text-2xl sm:text-3xl font-bold leading-tight">
               Gestor de Facturas
             </h1>
